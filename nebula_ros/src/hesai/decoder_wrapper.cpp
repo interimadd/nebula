@@ -119,7 +119,7 @@ void HesaiDecoderWrapper::process_cloud_packet(
     pandar_msgs::msg::PandarPacket pandar_packet_msg{};
     pandar_packet_msg.stamp = packet_msg->stamp;
     pandar_packet_msg.size = packet_msg->data.size();
-    std::copy(packet_msg->data.begin(), packet_msg->data.end(), pandar_packet_msg.data.begin());
+    pandar_packet_msg.data = packet_msg->data;
     current_scan_msg_->packets.emplace_back(pandar_packet_msg);
   }
 

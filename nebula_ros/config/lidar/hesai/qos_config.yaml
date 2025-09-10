@@ -1,0 +1,6 @@
+/**:
+  ros__parameters:
+    qos_overrides:
+      '/pandar_packets':
+        publisher:
+          reliability: reliable

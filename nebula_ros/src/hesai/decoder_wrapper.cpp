@@ -63,8 +63,12 @@ HesaiDecoderWrapper::HesaiDecoderWrapper(
   // Publish packets only if enabled by the ROS wrapper
   if (publish_packets) {
     current_scan_msg_ = std::make_unique<pandar_msgs::msg::PandarScan>();
+
+    rclcpp::PublisherOptions qos_override_enabled = rclcpp::PublisherOptions();
+    qos_override_enabled.qos_overriding_options = rclcpp::QosOverridingOptions::with_default_policies();
     packets_pub_ = parent_node->create_publisher<pandar_msgs::msg::PandarScan>(
-      "pandar_packets", rclcpp::SensorDataQoS());
+      "pandar_packets", rclcpp::SensorDataQoS(), qos_override_enabled);
+
     packets_pub_thread_.emplace(
       [this](pandar_msgs::msg::PandarScan::UniquePtr && msg) {
         if (packets_pub_) {
